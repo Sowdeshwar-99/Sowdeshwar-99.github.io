@@ -281,9 +281,9 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
           <p class="tools">LangGraph, OpenAI, AWS Bedrock</p>
         </div>
         <div class="area">
-          <h3>Agent evaluation</h3>
-          <p>Designing the evaluation and feedback loop with AWS AgentCore Evaluations and custom LLM-as-a-judge evaluators, choosing the evaluation platform, and tracking token and cost per call.</p>
-          <p class="tools">AgentCore Evaluations, LLM-as-a-judge</p>
+          <h3>Safe LLM use on documents</h3>
+          <p>Rules first, LLM second: the model never sees the expected values, every value it returns must appear in the document text, and it cannot overturn a confident rule failure. Documents stay in memory.</p>
+          <p class="tools">Azure Document Intelligence, AWS Bedrock, Fargate, SQS</p>
         </div>
         <div class="area">
           <h3>Deployment and CI/CD</h3>
@@ -292,7 +292,7 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
         </div>
         <div class="area">
           <h3>Retrieval for agents</h3>
-          <p>OCR, chunking, embeddings and hybrid metadata-plus-semantic search, with accuracy measured against the real extracted text, for a large archive of scanned documents.</p>
+          <p>Layout parsing, structure-aware chunking, hybrid dense and BM25 search, and incremental syncs, for plan documents, HTML knowledge pages and a large archive of scanned documents.</p>
           <p class="tools">Embeddings, Qdrant, OCR, Azure Document Intelligence</p>
         </div>
       </div>
@@ -312,12 +312,16 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
             <p class="client">Client: a global pensions, benefits and insurance administrator, across its US and UK businesses. I work across three GenAI and ML workstreams.</p>
 
             <div class="stream">
-              <h4>GenAI benefits assistant <small>LangGraph, AWS Bedrock, AgentCore Evaluations, RAG, Azure Document Intelligence</small></h4>
+              <h4>GenAI benefits assistant <small>LangGraph, AWS Bedrock, AgentCore, Azure Document Intelligence, Qdrant, Terraform</small></h4>
               <ul>
-                <li>Work on agent orchestration in LangGraph, including intent classification and routing.</li>
-                <li>Own the design of the evaluation and feedback loop, using AWS AgentCore Evaluations with custom LLM-as-a-judge evaluators to score the assistant's responses.</li>
-                <li>Researched and compared evaluation tooling (LangSmith, AWS AgentCore Evaluations, Opik, DeepEval) and recommended AgentCore: a fraction of the cost, a fit with the client's AWS agreement, and data kept inside their VPC. Also researched RAG chunking approaches for plan documents (parent-child, multi-vector, GraphRAG, Contextual Retrieval, Corrective and Adaptive RAG), built document ingestion and chunking with Azure Document Intelligence, and estimated model and token costs.</li>
-                <li>Provisioned the whole assistant as Terraform code through Azure DevOps: user stories, peer review, terraform fmt and validate checks, and a deployment pipeline triggered on merge to main. Docker images go to Amazon ECR and run on AgentCore, with the same code deploying test and production.</li>
+                <li>An AWS-native assistant that answers employees' benefits questions and automatically verifies the documents they upload for dependents and life events. Taken from Dev through UAT to staging.</li>
+                <li>Built the document verification pipeline end to end: a poller picks up each upload, every document runs in its own Fargate task, Azure Document Intelligence reads the layout, a rules engine applies the business's verification rules, and a Bedrock LLM step settles what the rules cannot. Built on EventBridge, SQS, Lambda, Fargate and Aurora, with retries, dead-letter queues and alarms.</li>
+                <li>Designed safe LLM use on PII documents: the model never sees the expected values, every value it returns must appear in the document text, it cannot overturn a confident rule failure, and documents are processed in memory with only outcome codes stored.</li>
+                <li>Built RAG ingestion for plan documents: layout parsing with Azure Document Intelligence, structure-aware chunking and Titan embeddings in Qdrant, with an hourly incremental sync, versioned upserts and failure quarantine.</li>
+                <li>Built ingestion for the client's HTML knowledge base: HTML cleaning that filters out colour-coded, consultant-only notes, chunking, hybrid dense and BM25 sparse vectors, and LLM extraction of client facts checked against the page text.</li>
+                <li>Contributed to the LangGraph agent on AgentCore Runtime and its LLM intent classifier: integrated participant-scoped retrieval, wrote answer prompts, and fixed routing and citation issues found through repeat-question consistency testing.</li>
+                <li>Wrote the Terraform and deployment runbook taking the platform from Dev through UAT to staging via Azure DevOps pipelines, including a Qdrant cluster, CloudWatch Transaction Search and KMS-encrypted failure alerting.</li>
+                <li>Built an end-to-end test harness for document verification with rule-by-rule QA reports. Ran a DeepEval proof of concept on the intent classifier, compared LLM evaluation platforms and recommended AgentCore Evaluations, and researched RAG approaches (parent-child, multi-vector, GraphRAG, Contextual Retrieval, Corrective RAG).</li>
               </ul>
             </div>
 
@@ -325,10 +329,10 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
             <div class="stream">
               <h4>Document digitisation and search <small>OCR, Azure Document Intelligence, Qdrant, AWS</small></h4>
               <ul>
-                <li>Sole technical lead for making a large archive of scanned pension documents searchable. The solution design is signed off and the proof of concept is under way.</li>
+                <li>Sole technical lead for making a large archive of scanned pension documents searchable. The solution design is signed off and the proof of concept is built.</li>
                 <li>Benchmarked open-source and managed OCR engines, embedding models (including BGE and Amazon Titan) and vector stores (including Qdrant and Amazon OpenSearch).</li>
                 <li>Designed tiered, confidence-routed OCR that sends only low-confidence pages to Azure Document Intelligence, after modelling cost and throughput for the full archive.</li>
-                <li>Building the proof of concept on about 3,000 real documents (OCR, chunking, embeddings, Qdrant hybrid search), with accuracy measured against the real extracted text.</li>
+                <li>Built the proof of concept on about 3,000 real documents (OCR, chunking, embeddings, Qdrant hybrid search), with accuracy measured against the real extracted text.</li>
               </ul>
             </div>
 
@@ -365,7 +369,7 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
             <h3>Ericsson</h3>
             <p class="role">Research Intern, Deep Learning</p>
             <ul>
-              <li>Trained an Inception-ResNet-v2 model for 15 plant disease classes, reaching 98.77% validation accuracy.</li>
+              <li>Trained an Inception-ResNet-v2 model on 15 plant disease classes: 98.77% validation accuracy (CNN 93.1%, SVM 79.97%).</li>
               <li>Ranked farmers' remedies from Twitter with Word2Vec and Word Mover's Distance, and added seasonal concept drift detection. Co-authored the IEEE paper.</li>
             </ul>
           </div>
