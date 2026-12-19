@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 720px) { .projects { grid-template-columns: 1fr; } }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .skill { border: 1px solid var(--line); border-radius: var(--r); padding: 16px; background: var(--panel); min-width: 0; }
 .skill h3 { font-size: .98rem; margin-bottom: 8px; }
 .skill p { font-size: .9rem; color: var(--muted); }
@@ -207,10 +207,10 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
           <div>
             <h1>Sowdeshwar Survesha Kumaar</h1>
             <p class="title">Data Scientist</p>
-            <p class="loc">Chennai, India. Full work rights in Australia (Subclass 485)</p>
+            <p class="loc">Full work rights in Australia (Subclass 485)</p>
           </div>
         </div>
-        <p class="intro">I build LLM agents and the systems around them: multi-agent orchestration, tool access, retrieval, and the evaluation that shows whether an agent can be trusted. I currently do this as a Data Scientist at Neoware Technology Solutions, for a global pensions and benefits client across its US and UK businesses.</p>
+        <p class="intro">I build LLM agents and the systems around them: multi-agent orchestration, retrieval, cloud deployment, and the evaluation that shows whether an agent can be trusted. I currently do this as a Data Scientist at Neoware Technology Solutions, for a global pensions and benefits client across its US and UK businesses.</p>
         <div class="highlights">
           <details class="hl" open>
             <summary><span>Agents in a production multi-agent system<small>LangGraph, Databricks, OpenAI and AWS Bedrock</small></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -237,7 +237,7 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
         <div class="links">
           <a class="link-btn" href="https://www.linkedin.com/in/sowdeshwar" target="_blank" rel="noopener">LinkedIn</a>
           <a class="link-btn" href="https://github.com/Sowdeshwar-99" target="_blank" rel="noopener">GitHub</a>
-          <a class="link-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="link-btn" href="Resume.pdf" target="_blank" rel="noopener">Resume</a>
           <button class="link-btn" id="copy-email" type="button">Copy email</button>
         </div>
         <p class="email-line" id="email">sowdeshwar@gmail.com</p>
@@ -293,7 +293,7 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
         <div class="area">
           <h3>Retrieval for agents</h3>
           <p>OCR, chunking, embeddings and hybrid metadata-plus-semantic search, with accuracy measured against the real extracted text, for a large archive of scanned documents.</p>
-          <p class="tools">Qdrant, Titan and BGE embeddings, Azure Document Intelligence, Textract</p>
+          <p class="tools">Embeddings, Qdrant, OCR, Azure Document Intelligence</p>
         </div>
       </div>
     </div>
@@ -312,22 +312,22 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
             <p class="client">Client: a global pensions, benefits and insurance administrator, across its US and UK businesses. I work across three GenAI and ML workstreams.</p>
 
             <div class="stream">
-              <h4>GenAI benefits assistant <small>LangGraph, AWS Bedrock, AgentCore Evaluations, RAG</small></h4>
+              <h4>GenAI benefits assistant <small>LangGraph, AWS Bedrock, AgentCore Evaluations, RAG, Azure Document Intelligence</small></h4>
               <ul>
                 <li>Work on agent orchestration in LangGraph, including intent classification and routing.</li>
                 <li>Own the design of the evaluation and feedback loop, using AWS AgentCore Evaluations with custom LLM-as-a-judge evaluators to score the assistant's responses.</li>
-                <li>Researched and compared evaluation tooling (LangSmith, AWS AgentCore Evaluations, Opik, DeepEval) and recommended AgentCore: a fraction of the cost, a fit with the client's AWS agreement, and data kept inside their VPC. Also researched RAG chunking approaches for plan documents (parent-child, multi-vector, GraphRAG, Contextual Retrieval, Corrective and Adaptive RAG), prototyped chunking with Azure Document Intelligence, and estimated model and token costs.</li>
+                <li>Researched and compared evaluation tooling (LangSmith, AWS AgentCore Evaluations, Opik, DeepEval) and recommended AgentCore: a fraction of the cost, a fit with the client's AWS agreement, and data kept inside their VPC. Also researched RAG chunking approaches for plan documents (parent-child, multi-vector, GraphRAG, Contextual Retrieval, Corrective and Adaptive RAG), built document ingestion and chunking with Azure Document Intelligence, and estimated model and token costs.</li>
                 <li>Provisioned the whole assistant as Terraform code through Azure DevOps: user stories, peer review, terraform fmt and validate checks, and a deployment pipeline triggered on merge to main. Docker images go to Amazon ECR and run on AgentCore, with the same code deploying test and production.</li>
               </ul>
             </div>
 
 
             <div class="stream">
-              <h4>Document digitisation and search <small>Azure DI, Textract, PaddleOCR, Qdrant, AWS</small></h4>
+              <h4>Document digitisation and search <small>OCR, Azure Document Intelligence, Qdrant, AWS</small></h4>
               <ul>
                 <li>Sole technical lead for making a large archive of scanned pension documents searchable. The solution design is signed off and the proof of concept is under way.</li>
                 <li>Benchmarked open-source and managed OCR engines, embedding models (including BGE and Amazon Titan) and vector stores (including Qdrant and Amazon OpenSearch).</li>
-                <li>Designed tiered, confidence-routed OCR that sends only low-confidence pages to the paid service, after modelling cost and throughput for the full archive.</li>
+                <li>Designed tiered, confidence-routed OCR that sends only low-confidence pages to Azure Document Intelligence, after modelling cost and throughput for the full archive.</li>
                 <li>Building the proof of concept on about 3,000 real documents (OCR, chunking, embeddings, Qdrant hybrid search), with accuracy measured against the real extracted text.</li>
               </ul>
             </div>
@@ -386,12 +386,14 @@ footer { padding-block: 28px 40px; text-align: center; color: var(--muted); font
     <div class="wrap">
       <div class="sec-head"><h2>Skills</h2></div>
       <div class="skills">
-        <div class="skill"><h3>Agents and LLMs</h3><p>LangGraph, OpenAI API, AWS Bedrock, AgentCore, AgentCore Evaluations, LLM-as-a-judge</p></div>
-        <div class="skill"><h3>Retrieval</h3><p>RAG, embeddings (BGE, Titan), Qdrant, Azure Document Intelligence, Textract, PaddleOCR</p></div>
-        <div class="skill"><h3>Machine learning</h3><p>Scikit-learn, XGBoost, LightGBM, feature engineering, model evaluation, SHAP, CNNs</p></div>
-        <div class="skill"><h3>Forecasting</h3><p>StatsForecast, ARIMA, ETS, Theta, backtesting, prediction intervals</p></div>
-        <div class="skill"><h3>Data and cloud</h3><p>Python, SQL, Azure Databricks, Spark, PySpark, PostgreSQL, AWS, Azure</p></div>
-        <div class="skill"><h3>Engineering</h3><p>Terraform, Azure DevOps, GitHub Actions, Docker, MLflow, FastAPI, Streamlit, Git, Power BI</p></div>
+        <div class="skill"><h3>Generative AI and agents</h3><p>LLM application development, agentic AI, multi-agent systems, prompt engineering, LLM evaluation (LLM-as-a-judge), LLM observability</p></div>
+        <div class="skill"><h3>LLM frameworks and platforms</h3><p>LangGraph, AWS Bedrock, Bedrock AgentCore, OpenAI API</p></div>
+        <div class="skill"><h3>RAG and search</h3><p>Embeddings, vector databases (Qdrant, OpenSearch), hybrid search, chunking strategies, OCR and document intelligence</p></div>
+        <div class="skill"><h3>Cloud and architecture</h3><p>AWS, Azure, Databricks, end-to-end cloud solution design, infrastructure as code (Terraform), cost estimation</p></div>
+        <div class="skill"><h3>Machine learning</h3><p>Classification, regression, time series forecasting, NLP, deep learning (CNNs, transfer learning), feature engineering, model evaluation, concept drift detection</p></div>
+        <div class="skill"><h3>ML libraries</h3><p>Scikit-learn, XGBoost, LightGBM, StatsForecast, Pandas, NumPy</p></div>
+        <div class="skill"><h3>MLOps and CI/CD</h3><p>MLflow, Docker, Azure DevOps Pipelines, GitHub Actions, Git</p></div>
+        <div class="skill"><h3>Programming and visualisation</h3><p>Python, SQL, PySpark, Power BI, Plotly</p></div>
       </div>
     </div>
   </section>
